@@ -11,6 +11,7 @@ from __future__ import annotations
 import sys
 
 from langchain_core.runnables import RunnableConfig
+from langfuse import model
 
 from voltline.models import get_model  # noqa: F401
 from voltline.observability import flush, run_config
@@ -19,8 +20,16 @@ SYSTEM_PROMPT = "You are a helpful assistant for Voltline, an electronics retail
 
 
 def ask(question: str, config: RunnableConfig | None = None) -> str:
-    """Send the question (with SYSTEM_PROMPT) to the model and return the answer as a plain string."""
-    raise NotImplementedError("Exercise 00: implement ask")
+    model = get_model()
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": question},
+    ]
+    answer = model.invoke(
+        messages,
+        config=config,
+    )
+    return answer.text
 
 
 if __name__ == "__main__":
