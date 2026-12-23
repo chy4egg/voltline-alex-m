@@ -11,8 +11,6 @@ from __future__ import annotations
 import sys
 
 from langchain_core.runnables import RunnableConfig
-from langfuse import model
-
 from voltline.models import get_model  # noqa: F401
 from voltline.observability import flush, run_config
 
